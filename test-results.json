@@ -1,0 +1,352 @@
+{
+  "result": "passed",
+  "checks": [
+    "dummy form validation",
+    "personalisation",
+    "vibe selection",
+    "reset",
+    "autoplay advances",
+    "pause",
+    "no persistence",
+    "48 viewport/screen combinations",
+    "no browser exceptions or failed requests"
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "screen": "The invitation",
+      "scrollWidth": 320,
+      "height": 844,
+      "scrollHeight": 844
+    },
+    {
+      "width": 320,
+      "screen": "Save the date",
+      "scrollWidth": 320,
+      "height": 844,
+      "scrollHeight": 844
+    },
+    {
+      "width": 320,
+      "screen": "Your introduction",
+      "scrollWidth": 320,
+      "height": 844,
+      "scrollHeight": 844
+    },
+    {
+      "width": 320,
+      "screen": "Choose your vibe",
+      "scrollWidth": 320,
+      "height": 844,
+      "scrollHeight": 844
+    },
+    {
+      "width": 320,
+      "screen": "Your moment",
+      "scrollWidth": 320,
+      "height": 844,
+      "scrollHeight": 844
+    },
+    {
+      "width": 320,
+      "screen": "The celebration",
+      "scrollWidth": 320,
+      "height": 844,
+      "scrollHeight": 851
+    },
+    {
+      "width": 360,
+      "screen": "The invitation",
+      "scrollWidth": 360,
+      "height": 844,
+      "scrollHeight": 844
+    },
+    {
+      "width": 360,
+      "screen": "Save the date",
+      "scrollWidth": 360,
+      "height": 844,
+      "scrollHeight": 844
+    },
+    {
+      "width": 360,
+      "screen": "Your introduction",
+      "scrollWidth": 360,
+      "height": 844,
+      "scrollHeight": 844
+    },
+    {
+      "width": 360,
+      "screen": "Choose your vibe",
+      "scrollWidth": 360,
+      "height": 844,
+      "scrollHeight": 844
+    },
+    {
+      "width": 360,
+      "screen": "Your moment",
+      "scrollWidth": 360,
+      "height": 844,
+      "scrollHeight": 844
+    },
+    {
+      "width": 360,
+      "screen": "The celebration",
+      "scrollWidth": 360,
+      "height": 844,
+      "scrollHeight": 871
+    },
+    {
+      "width": 375,
+      "screen": "The invitation",
+      "scrollWidth": 375,
+      "height": 844,
+      "scrollHeight": 844
+    },
+    {
+      "width": 375,
+      "screen": "Save the date",
+      "scrollWidth": 375,
+      "height": 844,
+      "scrollHeight": 844
+    },
+    {
+      "width": 375,
+      "screen": "Your introduction",
+      "scrollWidth": 375,
+      "height": 844,
+      "scrollHeight": 844
+    },
+    {
+      "width": 375,
+      "screen": "Choose your vibe",
+      "scrollWidth": 375,
+      "height": 844,
+      "scrollHeight": 844
+    },
+    {
+      "width": 375,
+      "screen": "Your moment",
+      "scrollWidth": 375,
+      "height": 844,
+      "scrollHeight": 844
+    },
+    {
+      "width": 375,
+      "screen": "The celebration",
+      "scrollWidth": 375,
+      "height": 844,
+      "scrollHeight": 878
+    },
+    {
+      "width": 390,
+      "screen": "The invitation",
+      "scrollWidth": 390,
+      "height": 844,
+      "scrollHeight": 844
+    },
+    {
+      "width": 390,
+      "screen": "Save the date",
+      "scrollWidth": 390,
+      "height": 844,
+      "scrollHeight": 844
+    },
+    {
+      "width": 390,
+      "screen": "Your introduction",
+      "scrollWidth": 390,
+      "height": 844,
+      "scrollHeight": 844
+    },
+    {
+      "width": 390,
+      "screen": "Choose your vibe",
+      "scrollWidth": 390,
+      "height": 844,
+      "scrollHeight": 844
+    },
+    {
+      "width": 390,
+      "screen": "Your moment",
+      "scrollWidth": 390,
+      "height": 844,
+      "scrollHeight": 844
+    },
+    {
+      "width": 390,
+      "screen": "The celebration",
+      "scrollWidth": 390,
+      "height": 844,
+      "scrollHeight": 888
+    },
+    {
+      "width": 412,
+      "screen": "The invitation",
+      "scrollWidth": 412,
+      "height": 844,
+      "scrollHeight": 844
+    },
+    {
+      "width": 412,
+      "screen": "Save the date",
+      "scrollWidth": 412,
+      "height": 844,
+      "scrollHeight": 844
+    },
+    {
+      "width": 412,
+      "screen": "Your introduction",
+      "scrollWidth": 412,
+      "height": 844,
+      "scrollHeight": 844
+    },
+    {
+      "width": 412,
+      "screen": "Choose your vibe",
+      "scrollWidth": 412,
+      "height": 844,
+      "scrollHeight": 844
+    },
+    {
+      "width": 412,
+      "screen": "Your moment",
+      "scrollWidth": 412,
+      "height": 844,
+      "scrollHeight": 844
+    },
+    {
+      "width": 412,
+      "screen": "The celebration",
+      "scrollWidth": 412,
+      "height": 844,
+      "scrollHeight": 902
+    },
+    {
+      "width": 430,
+      "screen": "The invitation",
+      "scrollWidth": 430,
+      "height": 844,
+      "scrollHeight": 844
+    },
+    {
+      "width": 430,
+      "screen": "Save the date",
+      "scrollWidth": 430,
+      "height": 844,
+      "scrollHeight": 844
+    },
+    {
+      "width": 430,
+      "screen": "Your introduction",
+      "scrollWidth": 430,
+      "height": 844,
+      "scrollHeight": 844
+    },
+    {
+      "width": 430,
+      "screen": "Choose your vibe",
+      "scrollWidth": 430,
+      "height": 844,
+      "scrollHeight": 844
+    },
+    {
+      "width": 430,
+      "screen": "Your moment",
+      "scrollWidth": 430,
+      "height": 844,
+      "scrollHeight": 844
+    },
+    {
+      "width": 430,
+      "screen": "The celebration",
+      "scrollWidth": 430,
+      "height": 844,
+      "scrollHeight": 914
+    },
+    {
+      "width": 768,
+      "screen": "The invitation",
+      "scrollWidth": 768,
+      "height": 900,
+      "scrollHeight": 900
+    },
+    {
+      "width": 768,
+      "screen": "Save the date",
+      "scrollWidth": 768,
+      "height": 900,
+      "scrollHeight": 900
+    },
+    {
+      "width": 768,
+      "screen": "Your introduction",
+      "scrollWidth": 768,
+      "height": 900,
+      "scrollHeight": 900
+    },
+    {
+      "width": 768,
+      "screen": "Choose your vibe",
+      "scrollWidth": 768,
+      "height": 900,
+      "scrollHeight": 900
+    },
+    {
+      "width": 768,
+      "screen": "Your moment",
+      "scrollWidth": 768,
+      "height": 900,
+      "scrollHeight": 900
+    },
+    {
+      "width": 768,
+      "screen": "The celebration",
+      "scrollWidth": 768,
+      "height": 900,
+      "scrollHeight": 1044
+    },
+    {
+      "width": 1440,
+      "screen": "The invitation",
+      "scrollWidth": 1440,
+      "height": 900,
+      "scrollHeight": 900
+    },
+    {
+      "width": 1440,
+      "screen": "Save the date",
+      "scrollWidth": 1440,
+      "height": 900,
+      "scrollHeight": 900
+    },
+    {
+      "width": 1440,
+      "screen": "Your introduction",
+      "scrollWidth": 1440,
+      "height": 900,
+      "scrollHeight": 900
+    },
+    {
+      "width": 1440,
+      "screen": "Choose your vibe",
+      "scrollWidth": 1440,
+      "height": 900,
+      "scrollHeight": 900
+    },
+    {
+      "width": 1440,
+      "screen": "Your moment",
+      "scrollWidth": 1440,
+      "height": 900,
+      "scrollHeight": 900
+    },
+    {
+      "width": 1440,
+      "screen": "The celebration",
+      "scrollWidth": 1440,
+      "height": 900,
+      "scrollHeight": 1094
+    }
+  ]
+}
