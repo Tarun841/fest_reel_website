@@ -1,4 +1,5 @@
 # Zeitgeist’26 — promotional frontend demo
+https://zeitgeist2k26.netlify.app/
 
 A lightweight, five-screen experience designed for a promotional screen recording. This is a dummy frontend, not a live festival registration site. No backend, API, analytics, payment, account, database, or deployment. Form values exist only in memory and clear on reload/reset.
 
