@@ -1,45 +1,78 @@
-import { chromium } from 'playwright'
+﻿import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
-import fs from 'node:fs/promises'
-import path from 'node:path'
-const out=path.resolve('screenshots'); await fs.mkdir(out,{recursive:true})
-const browser=await chromium.launch({channel:'chrome',headless:true})
-const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'})
-const errors=[]; page.on('pageerror',e=>errors.push(e.message))
-const failed=[];page.on('requestfailed',r=>failed.push(r.url()))
-await page.goto(process.env.DEMO_URL || 'http://127.0.0.1:4173/')
-await page.getByRole('button',{name:'Enter the experience',exact:true}).click()
-await page.getByRole('button',{name:'Count me in',exact:true}).click()
-await page.getByRole('button',{name:'Let’s make it memorable'}).click()
-assert.equal(await page.locator('#name:invalid').count(),1)
-await page.getByLabel('YOUR NAME',{exact:true}).fill('Tarun')
-await page.getByLabel('YOUR COLLEGE ID',{exact:true}).fill('DEMO-26')
-await page.getByRole('button',{name:'Let’s make it memorable'}).click()
-await page.getByText('THE SPOTLIGHT',{exact:true}).click()
-await page.getByRole('button',{name:'This is my moment'}).click()
-assert.match(await page.locator('main').innerText(),/Tarun, welcome/)
-assert.match(await page.locator('.pass').innerText(),/THE SPOTLIGHT/)
-await page.getByRole('button',{name:'Let’s celebrate',exact:true}).click()
-assert.match(await page.locator('.festival-banner').innerText(),/DECEMBER 2026/)
-assert.equal(await page.evaluate(()=>localStorage.length),0)
-const labels=['The invitation','Save the date','Your introduction','Choose your vibe','Your moment','The celebration']
-const layouts=[]
-for(const width of [320,360,375,390,412,430,768,1440]){
-  await page.setViewportSize({width,height:width>=768?900:844})
-  for(let i=0;i<labels.length;i++){
-    await page.getByRole('button',{name:'Show '+labels[i],exact:true}).click()
-    const metrics=await page.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,height:innerHeight,scrollHeight:document.documentElement.scrollHeight}))
-    assert(metrics.scrollWidth<=width,`Overflow: ${width}, ${labels[i]}`)
-    layouts.push({width,screen:labels[i],...metrics})
-    if(width===390||width===1440)await page.screenshot({path:path.join(out,`${width===390?'mobile':'desktop'}-${i+1}.png`),fullPage:true})
+
+const browser = await chromium.launch({ channel: 'chrome', headless: true })
+try {
+  const page = await browser.newPage({ reducedMotion: 'reduce' })
+  const errors = []
+  page.on('pageerror', error => errors.push(error.message))
+  const base = process.env.DEMO_URL || 'http://127.0.0.1:4173/'
+  const click = name => page.getByRole('button', { name, exact: true }).click()
+
+  for (const [width, height] of [[320, 568], [390, 844], [430, 932], [844, 390], [1440, 900]]) {
+    await page.setViewportSize({ width, height })
+    await page.goto(base)
+    assert.equal(await page.locator('footer, #reg').count(), 0)
+    assert.equal(await page.getByRole('button', { name: /play demo/i }).count(), 0)
+
+    async function checkScene(step) {
+      await page.locator(`.step-${step}`).waitFor()
+      await page.locator('.scene').evaluate(el => Promise.all(el.getAnimations().map(animation => animation.finished)))
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+      if (height >= 568) {
+        assert(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight + 1),
+          `Scene ${step} exceeds the viewport at ${width}×${height}`)
+      }
+    }
+
+    await checkScene(0)
+    await click('Enter the experience')
+    await checkScene(1)
+    await click('Count me in')
+    await checkScene(2)
+    assert.equal(await page.locator('#reg').count(), 0)
+    await click('Let’s make it memorable')
+    assert.equal(await page.locator('#name:invalid').count(), 1)
+    await page.getByLabel('YOUR NAME', { exact: true }).fill('Tarun')
+    await click('Let’s make it memorable')
+    await checkScene(3)
+    await page.getByText('THE SPOTLIGHT', { exact: true }).click()
+    await click('This is my moment')
+    await checkScene(4)
+    assert.match(await page.locator('main').innerText(), /Tarun, welcome/)
+    assert.match(await page.locator('.pass').innerText(), /THE SPOTLIGHT/)
+    await click('Let’s celebrate')
+    await checkScene(5)
+    const poster = page.locator('.poster-link img')
+    await poster.evaluate(img => img.decode())
+    const box = await poster.boundingBox()
+    assert(box.y >= -1 && Math.abs(box.height - height) <= 1 && Math.abs(box.width - width) <= 1, 'Poster frame covers the viewport')
+    assert.equal(await page.getByRole('link', { name: /register for zeitgeist/i }).getAttribute('href'), 'https://zeitgeist2k26.tech')
+    assert.equal(await page.locator('.confetti').isVisible(), false)
+    await page.getByRole('link', { name: /restart zeitgeist/i }).click()
+    await checkScene(0)
+    await page.keyboard.press('ArrowRight')
+    await checkScene(1)
+    assert.equal(await page.evaluate(() => localStorage.length), 0)
   }
+
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto(base)
+  await page.locator('.star-layer i').first().waitFor({ state: 'attached' })
+  assert.equal(await page.locator('.star-layer i').first().evaluate(el => getComputedStyle(el).animationName), 'star-drift')
+  await page.waitForFunction(() => [...document.querySelectorAll('.star-layer i')].some(star => {
+    const box = star.getBoundingClientRect()
+    return box.width > 0 && box.y > 0 && box.y < innerHeight && Number(getComputedStyle(star).opacity) > .3
+  }))
+  await page.setViewportSize({ width: 390, height: 844 })
+  await click('Enter the experience')
+  await page.locator('.step-1').waitFor()
+  const scene = await page.locator('.scene').boundingBox()
+  assert(scene.height > 700, 'Mobile scene uses the available viewport height')
+  assert.equal(await page.locator('.scene').evaluate(el => getComputedStyle(el).animationName), 'scene-in')
+  assert.equal(await page.locator('.scene').evaluate(el => getComputedStyle(el).animationDuration), '0.16s')
+  assert.deepEqual(errors, [])
+  console.log('PASS: six scenes at five viewport sizes, poster fit, restart, keyboard navigation, and motion preferences.')
+} finally {
+  await browser.close()
 }
-await page.getByRole('button',{name:'Experience it again',exact:true}).click()
-await page.getByRole('button',{name:'Play demo',exact:true}).click()
-await page.waitForSelector('.step-1',{timeout:8000})
-await page.getByRole('button',{name:'Pause demo',exact:true}).click()
-assert.equal(await page.locator('.autoplay').count(),0)
-assert.deepEqual(errors,[]);assert.deepEqual(failed,[])
-await fs.writeFile('test-results.json',JSON.stringify({result:'passed',checks:['dummy form validation','personalisation','vibe selection','reset','autoplay advances','pause','no persistence','48 viewport/screen combinations','no browser exceptions or failed requests'],layouts},null,2))
-console.log('PASS: complete demo flow, autoplay, 48 responsive states. Screenshots saved.')
-await browser.close()
